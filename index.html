@@ -764,7 +764,7 @@ body.seated .hover-tag { display: none; }
     }
   </script>
 <style>
-/* ── demo build only: 10 minutes of play per day (injected by build.py --demo) */
+/* ── demo build only: 5 minutes of play per day (injected by build.py --demo) */
 .demo-timer {
   position: fixed; z-index: 40; left: 24px; bottom: 24px;
   display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px;
@@ -7454,7 +7454,7 @@ const STOPS = [
           : `Each dawn the house tops your purse up to ${DAILY_STAKE}. Anything you win above that is yours to keep. What you lose stays lost until morning.`}</p>
         ${ledger ? `<ul class="ledger">${ledger}</ul>` : ''}
         <p class="nudge">Touch Monsieur Bellamy, behind the desk, to speak with him.</p>
-        <div class="actions"><button class="btn" data-go="${S.casino}">To the casino floor</button></div>`;
+        <div class="actions wrap"><button class="btn" data-go="${S.casino}">To the casino floor</button><button class="btn ghost" data-go="${S.coins}">To the coin desk</button></div>`;
     },
   },
   {
@@ -7761,10 +7761,10 @@ venue.goToStop(S.garden, visited ? 2.4 : 7).then(() => {
 })();
 </script>
 <script>
-// Demo build only (injected by build.py --demo): 10 minutes of play per day.
+// Demo build only (injected by build.py --demo): 5 minutes of play per day.
 // Time only runs while the page is visible; the allowance refills at local midnight.
 (() => {
-  const LIMIT = 10 * 60;
+  const LIMIT = 5 * 60;
   const KEY = 'camino_demo';
   const ARCADE = 'https://simonallmer.com/arcade';
   const ABOUT = 'https://simonallmer.com/aboutarcade';
@@ -7806,7 +7806,7 @@ venue.goToStop(S.garden, visited ? 2.4 : 7).then(() => {
         </div>`
       : `<div class="demo-card">
           <p class="kicker">Arcade Subscription</p>
-          <h2>Ten minutes a day.</h2>
+          <h2>Five minutes a day.</h2>
           <p>This is the demo of Casino Camino. Access unlimited play with an Arcade Subscription.</p>
           <div class="demo-actions">
             <a class="demo-primary" href="${ABOUT}" target="_blank" rel="noopener">Learn more</a>
